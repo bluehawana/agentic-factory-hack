@@ -8,6 +8,9 @@ Example:
     python agents/parts_ordering_agent.py wo-2024-468
 """
 
+import truststore
+truststore.inject_into_ssl()
+
 import asyncio
 import json
 import logging
