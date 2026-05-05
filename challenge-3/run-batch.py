@@ -21,10 +21,14 @@ WORK_ORDERS = ["wo-2024-445", "wo-2024-456",
 async def run_agent(script_name: str, work_order: str) -> tuple[bool, str]:
     """Run an agent script with a work order ID"""
     try:
+        import os as _os
+        env = _os.environ.copy()
+        env["PYTHONIOENCODING"] = "utf-8"
         proc = await asyncio.create_subprocess_exec(
             sys.executable, script_name, work_order,
             stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE
+            stderr=asyncio.subprocess.PIPE,
+            env=env
         )
 
         stdout, stderr = await proc.communicate()

@@ -10,6 +10,8 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var app = builder.AddUvicornApp("app", "./app", "main:app")
     .WithUv()
+    .WithEnvironment("UV_SYSTEM_CERTS", "true")
+    .WithEnvironment("UV_PYTHON", @"C:\Python314\python.exe")
     //.WithEnvironment("REPAIR_PLANNER_AGENT_URL", dotnetapp.GetEndpoint("https"))
     .WithArgs("--host", "0.0.0.0", "--port", "8000")
     .WithHttpsEndpoint(port: 8000, name: "api", isProxied: false)

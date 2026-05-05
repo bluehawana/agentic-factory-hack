@@ -1,5 +1,7 @@
 import asyncio
 import os
+import truststore
+truststore.inject_into_ssl()
 
 from agent_framework.openai import OpenAIChatClient
 from azure.cosmos import CosmosClient
